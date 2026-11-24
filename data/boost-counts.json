@@ -741,13 +741,13 @@
 	"12": [
 		"deepling worker",
 		"quara predator",
-		"quara predator scout",
 		"rat",
 		"renegade knight"
 	],
 	"13": [
 		"dworc fleshhunter",
 		"glooth anemone",
-		"hunter"
+		"hunter",
+		"quara predator scout"
 	]
 }
