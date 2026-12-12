@@ -2,21 +2,22 @@ name: 'Update data'
 
 on:
   schedule:
-    # During CET, run daily at 09:00 UTC (10:00 CET),
-    # then again one hour later (in case of weekly server maintenance),
-    # and then once more another hour later (in case of long-lasting maintenance).
-    - cron: '00 09 * * *'
-    - cron: '00 10 * * *'
-    - cron: '00 11 * * *'
-    # During CEST, run daily at 08:00 UTC (10:00 CEST).
-    #- cron: '00 08 * * *'
-    #- cron: '00 09 * * *'
-    #- cron: '00 10 * * *'
+    # Run daily after Tibia’s 10:00 Europe/Berlin server save, using an
+    # off-peak minute to avoid top-of-the-hour GitHub Actions queue spikes,
+    # with retries spread across the day in case of maintenance or delays.
+    - cron: '17 10,11,12,16,22 * * *'
+      timezone: 'Europe/Berlin'
   workflow_dispatch:
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -25,6 +26,7 @@ jobs:
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
 
       - name: Set up Node.js
+        id: setup-node
         uses: actions/setup-node@v3
         with:
           node-version-file: '.nvmrc'
@@ -42,3 +44,26 @@ jobs:
           git commit data --file=commit_message || true
           rm commit_message
           git push
+
+      - name: Report missing dates
+        if: ${{ !cancelled() && steps.setup-node.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          missing_dates=$(node check-missing-dates.mjs)
+          if [ -z "$missing_dates" ]; then
+            exit 0
+          fi
+          existing_titles=$(gh issue list --state all --limit 100 --json title --jq '.[].title')
+          while IFS= read -r date; do
+            title="Missing data for date=${date}"
+            if ! grep -Fxq -- "$title" <<< "$existing_titles"; then
+              gh issue create \
+                --title "$title" \
+                --body "Boosted creature data for \`${date}\` is missing from \`data/boosted-creature-history.json\`.
+
+          Possible sources to backfill:
+          - https://exivabot.com/boosted/history
+          - https://tibiavip.app/home/boosted"
+            fi
+          done <<< "$missing_dates"
