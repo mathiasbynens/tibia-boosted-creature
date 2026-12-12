@@ -2919,7 +2919,8 @@
 	"2026-11-28": "lamassu",
 	"2026-11-29": "white weretiger",
 	"2026-11-30": "hydra",
-	"2026-12-02": "cyclops",
+	"2026-12-01": "cyclops",
+	"2026-12-02": "sopping carcass",
 	"2026-12-03": "moohtant",
 	"2026-12-04": "gnarlhound",
 	"2026-12-05": "bramble wyrmling",
@@ -2927,6 +2928,6 @@
 	"2026-12-07": "brimstone bug",
 	"2026-12-08": "rootthing amber shaper",
 	"2026-12-09": "spiky carnivor",
-	"2026-12-11": "walking pillar",
-	"2026-12-12": "crape man"
+	"2026-12-10": "walking pillar",
+	"2026-12-11": "crape man"
 }
