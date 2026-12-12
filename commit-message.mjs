@@ -35,7 +35,7 @@ const PREVIOUSLY_BOOSTED = [...HISTORY.values()];
 const boostedToday = PREVIOUSLY_BOOSTED.at(-1);
 const timesBoosted = await getBoostedCount(boostedToday);
 const newlyPossibleTomorrow = PREVIOUSLY_BOOSTED.at(-31);
-const date = new Date().toISOString().slice(0, 'yyyy-mm-dd'.length);
+const date = [...HISTORY.keys()].at(-1);
 const message = `
 Add data for date=${date}
 
