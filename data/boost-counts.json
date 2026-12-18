@@ -686,7 +686,6 @@
 	"9": [
 		"assassin",
 		"badger",
-		"barbarian headsplitter",
 		"boogy",
 		"centipede",
 		"dark monk",
@@ -714,6 +713,7 @@
 		"wyvern"
 	],
 	"10": [
+		"barbarian headsplitter",
 		"behemoth",
 		"corym charlatan",
 		"dark faun",
