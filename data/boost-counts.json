@@ -708,8 +708,7 @@
 		"shadow pupil",
 		"spectre",
 		"tarantula",
-		"undead gladiator",
-		"wyvern"
+		"undead gladiator"
 	],
 	"10": [
 		"barbarian headsplitter",
@@ -730,7 +729,8 @@
 		"putrid mummy",
 		"quara hydromancer",
 		"swampling",
-		"werewolf"
+		"werewolf",
+		"wyvern"
 	],
 	"11": [
 		"cave rat",
